@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>ai.pharen.gradle</groupId>
+  <artifactId>ai.pharen.gradle.gradle.plugin</artifactId>
+  <version>0.6.0-beta.1</version>
+  <packaging>pom</packaging>
+  <name>Pharen</name>
+  <description>Pharen gives an Android app crash reporting, app telemetry and feedback from the people who use it. This plugin adds the Pharen SDK to your app at the plugin's version and gives each build variant its Pharen key from pharen.properties, stopping a release build whose file has no key for it. It records which R8 mapping a minified build used, so crashes can be retraced, and adds a task that uploads the mapping and native symbols with the Pharen command-line tool.</description>
+  <dependencies>
+    <dependency>
+      <groupId>ai.pharen</groupId>
+      <artifactId>sdk-android-gradle-plugin</artifactId>
+      <version>0.6.0-beta.1</version>
+    </dependency>
+  </dependencies>
+</project>

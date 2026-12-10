@@ -1,0 +1,90 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "ai.pharen",
+    "module": "sdk-android-play",
+    "version": "0.6.0-beta.1",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "8.9"
+    }
+  },
+  "variants": [
+    {
+      "name": "releaseVariantReleaseApiPublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "ai.pharen",
+          "module": "sdk-android",
+          "version": {
+            "requires": "0.6.0-beta.1"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "sdk-android-play-0.6.0-beta.1.aar",
+          "url": "sdk-android-play-0.6.0-beta.1.aar",
+          "size": 3370,
+          "sha512": "47dd3cf5f5b83fa6d1ace96e949c15511facd2e801068c6e9b9c7fc0c7c82fe0d73e9747b4f533149445ddf0684c95bda83413617ef7a0390dcf418c16ca7f30",
+          "sha256": "f12a9ede2d1f255878f555083e7c8253c704a7b4b7a3089846851d3e5a4bdb6d",
+          "sha1": "1b4585cd96a4e9327beb67d9a8218fd250e954c5",
+          "md5": "18d13e3645614d0b8c7148114ffa1754"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseRuntimePublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "1.9.24"
+          }
+        },
+        {
+          "group": "com.google.android.play",
+          "module": "review",
+          "version": {
+            "requires": "2.0.2"
+          }
+        },
+        {
+          "group": "ai.pharen",
+          "module": "sdk-android",
+          "version": {
+            "requires": "0.6.0-beta.1"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "sdk-android-play-0.6.0-beta.1.aar",
+          "url": "sdk-android-play-0.6.0-beta.1.aar",
+          "size": 3370,
+          "sha512": "47dd3cf5f5b83fa6d1ace96e949c15511facd2e801068c6e9b9c7fc0c7c82fe0d73e9747b4f533149445ddf0684c95bda83413617ef7a0390dcf418c16ca7f30",
+          "sha256": "f12a9ede2d1f255878f555083e7c8253c704a7b4b7a3089846851d3e5a4bdb6d",
+          "sha1": "1b4585cd96a4e9327beb67d9a8218fd250e954c5",
+          "md5": "18d13e3645614d0b8c7148114ffa1754"
+        }
+      ]
+    }
+  ]
+}
