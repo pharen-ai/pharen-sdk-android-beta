@@ -1,0 +1,67 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "ai.pharen",
+    "module": "sdk-android",
+    "version": "0.7.0-beta.1",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "8.9"
+    }
+  },
+  "variants": [
+    {
+      "name": "releaseVariantReleaseApiPublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-api"
+      },
+      "files": [
+        {
+          "name": "sdk-android-0.7.0-beta.1.aar",
+          "url": "sdk-android-0.7.0-beta.1.aar",
+          "size": 4129826,
+          "sha512": "f27d93f0264675ff0a263582a68df0d29745cffd9dd5f2296dfdbb2fe418dd9e0702eca62d11ce5f2b205a25fe342654446b002b3f5f065f6b7b3d9865177cd8",
+          "sha256": "0dc07a5ca0b0b5e05842140a1397740be3acef2ea69a0b3ec33caa8c14c1b5ce",
+          "sha1": "62321b3db910dcb748c158f7f565c296038fe7fe",
+          "md5": "fd402cbb13f6db630e0075535c9485ea"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseRuntimePublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "1.9.24"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "sdk-android-0.7.0-beta.1.aar",
+          "url": "sdk-android-0.7.0-beta.1.aar",
+          "size": 4129826,
+          "sha512": "f27d93f0264675ff0a263582a68df0d29745cffd9dd5f2296dfdbb2fe418dd9e0702eca62d11ce5f2b205a25fe342654446b002b3f5f065f6b7b3d9865177cd8",
+          "sha256": "0dc07a5ca0b0b5e05842140a1397740be3acef2ea69a0b3ec33caa8c14c1b5ce",
+          "sha1": "62321b3db910dcb748c158f7f565c296038fe7fe",
+          "md5": "fd402cbb13f6db630e0075535c9485ea"
+        }
+      ]
+    }
+  ]
+}
