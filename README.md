@@ -6,6 +6,30 @@ The Pharen SDK is an Android library for app telemetry, crash reporting, and cus
 
 Read the [Pharen SDK License](LICENSE.md) and the [legal text supplied with this release](LEGAL-TERMS.txt) before using the SDK. Both files are also in the Maven ZIP attached to each release.
 
+## Compared with the iOS SDK
+
+Version 0.7.0-beta.1 is closest to version 2.4 of the [Pharen SDK for iOS](https://github.com/pharen-ai/pharen-sdk-swift).
+
+**In both:**
+- Consent purposes, sessions, analytics and performance events.
+- Crash reports and handled errors, with breadcrumbs for handled errors and uncaught exceptions.
+- The feedback forms, NPS and CSAT surveys, rating prompts and app notices.
+- Reports that can carry screenshots, recordings, device details, your app's log and the steps the person took.
+- Remote configuration, deep links, push registration and storage reporting.
+
+**Also here, from iOS 2.5:** Take photo on the report form, and a test crash in the developer panel.
+
+**Different on Android:**
+- Your app's recent network requests join a report through the OkHttp companion, or through your own call for another HTTP client.
+- Jetpack Compose support is a companion of its own.
+- Crashes in native code are reported with their frames on Android 12 and later, and a hang that ends the app on Android 11 and later.
+
+**The main parts of the iOS SDK (2.5) that this version does not have:**
+- Request headers and bodies in a report, and recording requests without adding a listener to your client.
+- Names for the controls a person taps, where they are drawn with Compose.
+- Cropping a picture before sending it, or editing one with buttons instead of dragging.
+- A subcategory on a report your app opens.
+
 ## Set up with the command-line tool
 
 The [Pharen command-line tool](https://www.pharen.ai/docs/cli), version 0.8.0 or later, sets up an Android project in one command. Install it, then run setup from the project's root directory:
@@ -66,7 +90,7 @@ Apply the plugin in the app module's `build.gradle.kts`.
 ```kotlin
 plugins {
     id("com.android.application")
-    id("ai.pharen.gradle") version "0.6.0-beta.1"
+    id("ai.pharen.gradle") version "0.7.0-beta.1"
 }
 ```
 
@@ -79,6 +103,8 @@ dependencies {
     // DNS and TLS timing on the SDK's requests, with your own OkHttp runtime.
     implementation("ai.pharen:sdk-android-okhttp")
     implementation("com.squareup.okhttp3:okhttp:4.12.0")
+    // Modifier.pharenPrivacyMask() and screen names for Jetpack Compose. Needs Compose UI 1.6.8 or later.
+    implementation("ai.pharen:sdk-android-compose")
 }
 ```
 
@@ -140,8 +166,8 @@ pharen {
 Each release also carries the Maven ZIP and its SHA-256 checksum, for builds that cannot reach the repository. Verify the ZIP, unzip it, and use its `maven-repository` directory in both repository blocks above in place of the URL, keeping the same `includeGroupAndSubgroups("ai.pharen")` filter. The ZIP holds the plugin as well as the SDK.
 
 ```sh
-shasum -a 256 -c pharen-sdk-android-0.6.0-beta.1-maven.zip.sha256 &&
-  unzip pharen-sdk-android-0.6.0-beta.1-maven.zip -d pharen-android
+shasum -a 256 -c pharen-sdk-android-0.7.0-beta.1-maven.zip.sha256 &&
+  unzip pharen-sdk-android-0.7.0-beta.1-maven.zip -d pharen-android
 ```
 
 For version support, see [SDK support](https://www.pharen.ai/docs/sdk-support).
