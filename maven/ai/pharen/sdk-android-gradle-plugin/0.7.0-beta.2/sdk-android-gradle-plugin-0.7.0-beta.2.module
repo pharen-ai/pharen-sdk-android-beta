@@ -1,0 +1,82 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "ai.pharen",
+    "module": "sdk-android-gradle-plugin",
+    "version": "0.7.0-beta.2",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "8.9"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.jvm.version": 17,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "1.9.24"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "sdk-android-gradle-plugin-0.7.0-beta.2.jar",
+          "url": "sdk-android-gradle-plugin-0.7.0-beta.2.jar",
+          "size": 69807,
+          "sha512": "5af6c16f995a8d94e56c0a3d38a12d040f2129296ba9ad9e3edd80f2449676350981c7ee8d55870c44cba66cc4e898ad86c8b68958ddaae2a0f2f73a9bfd3596",
+          "sha256": "0014dd3e3d5b47d258bbe40db4080013ec48b90c7eab57b2016c9fd85f040812",
+          "sha1": "bdae31cee83c60ee0d0f714700e714decb29af62",
+          "md5": "632df9eb5a8948306ab946ff0aafc252"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.environment": "standard-jvm",
+        "org.gradle.jvm.version": 17,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime",
+        "org.jetbrains.kotlin.platform.type": "jvm"
+      },
+      "dependencies": [
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "1.9.24"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "sdk-android-gradle-plugin-0.7.0-beta.2.jar",
+          "url": "sdk-android-gradle-plugin-0.7.0-beta.2.jar",
+          "size": 69807,
+          "sha512": "5af6c16f995a8d94e56c0a3d38a12d040f2129296ba9ad9e3edd80f2449676350981c7ee8d55870c44cba66cc4e898ad86c8b68958ddaae2a0f2f73a9bfd3596",
+          "sha256": "0014dd3e3d5b47d258bbe40db4080013ec48b90c7eab57b2016c9fd85f040812",
+          "sha1": "bdae31cee83c60ee0d0f714700e714decb29af62",
+          "md5": "632df9eb5a8948306ab946ff0aafc252"
+        }
+      ]
+    }
+  ]
+}
