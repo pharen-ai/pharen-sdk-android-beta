@@ -6,30 +6,6 @@ The Pharen SDK is an Android library for app telemetry, crash reporting, and cus
 
 Read the [Pharen SDK License](LICENSE.md) and the [legal text supplied with this release](LEGAL-TERMS.txt) before using the SDK. Both files are also in the Maven ZIP attached to each release.
 
-## Compared with the iOS SDK
-
-Version 0.7.0-beta.1 is closest to version 2.4 of the [Pharen SDK for iOS](https://github.com/pharen-ai/pharen-sdk-swift).
-
-**In both:**
-- Consent purposes, sessions, analytics and performance events.
-- Crash reports and handled errors, with breadcrumbs for handled errors and uncaught exceptions.
-- The feedback forms, NPS and CSAT surveys, rating prompts and app notices.
-- Reports that can carry screenshots, recordings, device details, your app's log and the steps the person took.
-- Remote configuration, deep links, push registration and storage reporting.
-
-**Also here, from iOS 2.5:** Take photo on the report form, and a test crash in the developer panel.
-
-**Different on Android:**
-- Your app's recent network requests join a report through the OkHttp companion, or through your own call for another HTTP client.
-- Jetpack Compose support is a companion of its own.
-- Crashes in native code are reported with their frames on Android 12 and later, and a hang that ends the app on Android 11 and later.
-
-**The main parts of the iOS SDK (2.5) that this version does not have:**
-- Request headers and bodies in a report, and recording requests without adding a listener to your client.
-- Names for the controls a person taps, where they are drawn with Compose.
-- Cropping a picture before sending it, or editing one with buttons instead of dragging.
-- A subcategory on a report your app opens.
-
 ## Set up with the command-line tool
 
 The [Pharen command-line tool](https://www.pharen.ai/docs/cli), version 0.8.0 or later, sets up an Android project in one command. Install it, then run setup from the project's root directory:
@@ -46,11 +22,7 @@ Setup reads the project through its Gradle wrapper, signs you in at a terminal i
 
 If your Pharen organization has not been approved yet, run `pharen setup android --evaluation` instead. You confirm it in your browser, the key goes only into `pharen.local.properties` for debug builds, and release builds run with Pharen off.
 
-Then [start the SDK](#start-the-sdk), run a debug build, and check that its first event arrives:
-
-```sh
-pharen verify --wait
-```
+Then [start the SDK and verify a debug run](#start-the-sdk).
 
 Setup's key is a test key: its data goes to a test environment. Release builds send to your live environment with a live key. `pharen apps go-live show` lists what the app needs before it can have one, such as a paid plan. When it is ready, run `pharen ingest-keys create --environment live` in the app's directory. It writes the live key into `pharen.properties` for your release builds, or tells you which entries to add if writing it would change another build.
 
@@ -90,7 +62,7 @@ Apply the plugin in the app module's `build.gradle.kts`.
 ```kotlin
 plugins {
     id("com.android.application")
-    id("ai.pharen.gradle") version "0.7.0-beta.1"
+    id("ai.pharen.gradle") version "0.7.0-beta.2"
 }
 ```
 
@@ -140,7 +112,10 @@ Keep every `pharen.local.properties` out of version control, at any depth, with 
 
 ## Start the SDK
 
-Declare `android.permission.INTERNET` in your app manifest. In your `Application.onCreate()`, start the SDK with the consent purposes your app collects. The key comes from the build and the consent decision stays in code you review.
+Declare `android.permission.INTERNET` in your app manifest. In your `Application.onCreate()`,
+after `super.onCreate()`, start the SDK with the purposes the app has authorized. The key comes
+from the build. If you add an `Application` subclass, register it with
+`android:name` on the manifest's `<application>` element.
 
 ```kotlin
 import ai.pharen.sdk.Pharen
@@ -149,7 +124,35 @@ import ai.pharen.sdk.contracts.PharenConsentPurpose
 Pharen.start(this, granting = setOf(PharenConsentPurpose.TELEMETRY, PharenConsentPurpose.BEHAVIORAL))
 ```
 
+If the person will make that choice later, start with `granting = emptySet()`. Call
+`Pharen.consent?.setConsent(granted = ...)` with their choice when they make it.
+
 With the OkHttp companion, import `ai.pharen.sdk.okhttp.PharenOkHttp` and call `PharenOkHttp.start(this, granting = setOf(...))` in place of `Pharen.start`.
+
+For a private evaluation build, follow the [evaluation setup guide](https://www.pharen.ai/docs/android#evaluation)
+and verify a synthetic report in **Feedback**.
+
+With an approved app's test key, open the app and send a test event from an action you can repeat,
+such as tapping a button in your debug build:
+
+```kotlin
+Pharen.track("integration_check", emptyMap())
+```
+
+In **Events** in the [console](https://console.pharen.ai), select the app and the environment
+this build sends to. This can be a registered test environment declared by the build.
+Look for a `user.event` from this run and build with `name` set to `integration_check`. If it does
+not appear, filter Logcat by the `PharenSDK` tag. With Info logging enabled, look for the
+`started sdk=…` line or a startup warning or error.
+On Android 7.0 and later, the SDK can wait silently for the first device unlock after a restart.
+If the app started before that unlock, unlock the device and check Logcat again.
+
+`Pharen.isStarted` reports whether this process installed an SDK instance and can be true even
+when a startup failure leaves collection off. Confirm the app has granted `BEHAVIORAL`, keep the
+app open, and retry the action when the device is online.
+
+If you also offer a feedback button, grant `CONTENT` and call `Pharen.presentFeedbackSheet()` on
+the main thread while an Activity is resumed.
 
 ## Crash symbols
 
@@ -166,8 +169,8 @@ pharen {
 Each release also carries the Maven ZIP and its SHA-256 checksum, for builds that cannot reach the repository. Verify the ZIP, unzip it, and use its `maven-repository` directory in both repository blocks above in place of the URL, keeping the same `includeGroupAndSubgroups("ai.pharen")` filter. The ZIP holds the plugin as well as the SDK.
 
 ```sh
-shasum -a 256 -c pharen-sdk-android-0.7.0-beta.1-maven.zip.sha256 &&
-  unzip pharen-sdk-android-0.7.0-beta.1-maven.zip -d pharen-android
+shasum -a 256 -c pharen-sdk-android-0.7.0-beta.2-maven.zip.sha256 &&
+  unzip pharen-sdk-android-0.7.0-beta.2-maven.zip -d pharen-android
 ```
 
 For version support, see [SDK support](https://www.pharen.ai/docs/sdk-support).
