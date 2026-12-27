@@ -1,0 +1,90 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "ai.pharen",
+    "module": "sdk-android-okhttp",
+    "version": "0.7.0-beta.3",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "8.9"
+    }
+  },
+  "variants": [
+    {
+      "name": "releaseVariantReleaseApiPublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "ai.pharen",
+          "module": "sdk-android",
+          "version": {
+            "requires": "0.7.0-beta.3"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "1.9.24"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "sdk-android-okhttp-0.7.0-beta.3.aar",
+          "url": "sdk-android-okhttp-0.7.0-beta.3.aar",
+          "size": 101288,
+          "sha512": "7c94625ddb939b3048b7a9f84245e41821266afe9b3e0f0a773e73ffe3aa65de5e0f6803e0dfc60bdf69b2181a823fa9bc37c0e3d660d9b5943e6e6de3725482",
+          "sha256": "fefa5953f74b822d8486d7f6c0cc8bb50b4fd79b201761c8e7ab5433afaa4f9c",
+          "sha1": "78a396d2b511b924badd277370468b8e6248c285",
+          "md5": "62069241f3e131d6ed00590a35795018"
+        }
+      ]
+    },
+    {
+      "name": "releaseVariantReleaseRuntimePublication",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.libraryelements": "aar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "ai.pharen",
+          "module": "sdk-android",
+          "version": {
+            "requires": "0.7.0-beta.3"
+          }
+        },
+        {
+          "group": "org.jetbrains.kotlin",
+          "module": "kotlin-stdlib",
+          "version": {
+            "requires": "1.9.24"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "sdk-android-okhttp-0.7.0-beta.3.aar",
+          "url": "sdk-android-okhttp-0.7.0-beta.3.aar",
+          "size": 101288,
+          "sha512": "7c94625ddb939b3048b7a9f84245e41821266afe9b3e0f0a773e73ffe3aa65de5e0f6803e0dfc60bdf69b2181a823fa9bc37c0e3d660d9b5943e6e6de3725482",
+          "sha256": "fefa5953f74b822d8486d7f6c0cc8bb50b4fd79b201761c8e7ab5433afaa4f9c",
+          "sha1": "78a396d2b511b924badd277370468b8e6248c285",
+          "md5": "62069241f3e131d6ed00590a35795018"
+        }
+      ]
+    }
+  ]
+}
