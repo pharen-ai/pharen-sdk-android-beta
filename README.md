@@ -62,7 +62,7 @@ Apply the plugin in the app module's `build.gradle.kts`.
 ```kotlin
 plugins {
     id("com.android.application")
-    id("ai.pharen.gradle") version "0.7.0-beta.2"
+    id("ai.pharen.gradle") version "0.7.0-beta.3"
 }
 ```
 
@@ -169,8 +169,8 @@ pharen {
 Each release also carries the Maven ZIP and its SHA-256 checksum, for builds that cannot reach the repository. Verify the ZIP, unzip it, and use its `maven-repository` directory in both repository blocks above in place of the URL, keeping the same `includeGroupAndSubgroups("ai.pharen")` filter. The ZIP holds the plugin as well as the SDK.
 
 ```sh
-shasum -a 256 -c pharen-sdk-android-0.7.0-beta.2-maven.zip.sha256 &&
-  unzip pharen-sdk-android-0.7.0-beta.2-maven.zip -d pharen-android
+shasum -a 256 -c pharen-sdk-android-0.7.0-beta.3-maven.zip.sha256 &&
+  unzip pharen-sdk-android-0.7.0-beta.3-maven.zip -d pharen-android
 ```
 
 For version support, see [SDK support](https://www.pharen.ai/docs/sdk-support).
